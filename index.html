@@ -3,30 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Love Heart</title>
+<title>I Love You</title>
 
 <style>
 body{
     margin:0;
+    background:#000;
     overflow:hidden;
-    background:black;
-    font-family:Arial,sans-serif;
 }
 
 #heart-container{
-    position:relative;
-    width:600px;
-    height:600px;
-    margin:auto;
-    top:50%;
-    transform:translateY(-50%);
+    position:fixed;
+    inset:0;
 }
 
 .heart-text{
     position:absolute;
-    font-size:8px;
-    font-weight:bold;
     color:#ffb6c1;
+    font: bold 8px Arial;
     white-space:nowrap;
     transform:translate(-50%,-50%);
 }
@@ -38,37 +32,58 @@ body{
 <div id="heart-container"></div>
 
 <script>
+
 const container = document.getElementById("heart-container");
 
-const cx = 300;
-const cy = 280;
+const centerX = window.innerWidth / 2;
+const centerY = window.innerHeight / 2;
 
-for(let scale=11; scale<=16; scale++){
+let scale = 11;
+let i = 0;
 
-    for(let i=0; i<120; i++){
+function draw(){
 
-        const angle = i*(Math.PI*2)/120;
-
-        const x = 16*Math.pow(Math.sin(angle),3)*scale;
-
-        const y = -(
-            13*Math.cos(angle)
-            -5*Math.cos(2*angle)
-            -2*Math.cos(3*angle)
-            -Math.cos(4*angle)
-        )*scale;
-
-        const span = document.createElement("span");
-
-        span.className = "heart-text";
-        span.style.left = (cx+x)+"px";
-        span.style.top = (cy+y)+"px";
-        span.textContent = "I love you";
-
-        container.appendChild(span);
+    if(scale > 16){
+        return;
     }
 
+    const angle = i * (Math.PI * 2) / 120;
+
+    const x =
+        16 *
+        Math.pow(Math.sin(angle),3) *
+        scale;
+
+    const y =
+        (
+            13 * Math.cos(angle)
+            -5 * Math.cos(2 * angle)
+            -2 * Math.cos(3 * angle)
+            -Math.cos(4 * angle)
+        ) * scale;
+
+    const span = document.createElement("span");
+
+    span.className = "heart-text";
+    span.textContent = "I love you";
+
+    span.style.left = (centerX + x) + "px";
+    span.style.top = (centerY - y) + "px";
+
+    container.appendChild(span);
+
+    i++;
+
+    if(i >= 120){
+        i = 0;
+        scale++;
+    }
+
+    setTimeout(draw,15);
 }
+
+draw();
+
 </script>
 
 </body>
